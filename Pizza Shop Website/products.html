@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Menu - The Classic Slice</title>
+
+    <link rel="icon" href="img/pizza/icon.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <meta
+      name="description"
+      content="Source code generated using layoutit.com"
+    />
+    <meta name="author" content="LayoutIt!" />
+
+    <link href="css/style.css" rel="stylesheet" />
+
+    <!-- 	<link rel="stylesheet" href="navheader.css"> -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+    <style>
+      .nav-wrapper {
+        margin-top: 10px !important;
+      }
+      .btn-primary {
+        --bs-btn-color: #2d1312 !important ;
+        --bs-btn-bg: #fff !important;
+        --bs-btn-border-color: transparent !important;
+        --bs-btn-hover-color: #fff !important;
+        --bs-btn-hover-bg: #2d1312 !important;
+        --bs-btn-hover-border-color: #2d1312 !important;
+        --bs-btn-focus-shadow-rgb: 49, 132, 253;
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #2d1312 !important;
+        --bs-btn-active-border-color: #2d1312 !important;
+        --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+        --bs-btn-disabled-color: #fff;
+        --bs-btn-disabled-bg: #2d1312 !important;
+        --bs-btn-disabled-border-color: #2d1312 !important;
+        border: 1px solid #2d1312 !important;
+      }
+      .recipe.card {
+        border: none;
+      }
+      /* Sidebar Styles */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: -330px; /* Hidden by default */
+        width: 330px;
+        height: 100%;
+        background-color: white;
+        color: black;
+
+        transition: right 0.3s ease; /* Smooth sliding effect */
+        z-index: 1000; /* Ensure it appears on top */
+        padding: 20px;
+      }
+
+      .sidebar.active {
+        right: 0; /* When active, slide into view */
+      }
+
+      .sidebar-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sidebar-content h3 {
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+      }
+
+      .sidebar-content button {
+        margin-top: 20px;
+      }
+
+      @media (max-width: 865px) {
+        .menu {
+          padding-top: 8rem;
+        }
+      }
+    </style>
+    <script>
+      $(function () {
+        $(window).on("scroll", function () {
+          if ($(window).scrollTop() > 50) {
+            $(".top").addClass("active");
+          } else {
+            //remove the background property so it comes transparent again (defined in your css)
+            $(".top").removeClass("active");
+          }
+        });
+      });
+      $(document).ready(function () {
+        (target_offset = $("#review").offset()),
+          (target_top = target_offset.top);
+        $("html, body").animate(
+          {
+            scrollTop: target_top,
+          },
+          10
+        );
+      });
+    </script>
+    <!-- FOR NAV -->
+  </head>
+  <body>
+    <!-- FOR NAV -->
+    <div class="top">
+      <nav>
+        <input type="checkbox" id="nav" class="hidden" />
+        <label for="nav" class="nav-btn">
+          <i></i>
+          <i></i>
+          <i></i>
+        </label>
+        <div class="logo">
+          <a href="#">The Classic Slice </a>
+        </div>
+        <div class="nav-wrapper">
+          <ul>
+            <li class="thepage"><a href="index.html">Home</a></li>
+            <li class="thepage"><a href="products.html">Menu</a></li>
+            <li class="thepage"><a href="portfolio.html">Portfolio</a></li>
+            <li class="thepage"><a href="contact.html">Contact Us</a></li>
+            <li>
+              <img
+                id="toggleSidebar"
+                class="mycart"
+                src="img/pizza/12.png"
+                style="width: 50px"
+              />
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+      <button id="closeSidebar" class="btn btn-primary"><b>X</b></button>
+      <div class="sidebar-content" style="margin-top: 20px">
+        <h3>Your Cart</h3>
+        <ul id="cart-items"></ul>
+        <button
+          id="checkout-button"
+          class="btn btn-primary"
+          style="display: none"
+        >
+          Checkout
+        </button>
+      </div>
+    </div>
+    <!-- END NAV -->
+    <!-- FOR NAV -->
+    <div class="container">
+      <div class="row text-center menu" style="padding-bottom: 20px">
+        <div class="col" style="margin-left: 10%; margin-right: 10%">
+          <h1><b>Menu</b></h1>
+          <p>
+            Discover a world of flavor with our diverse pizza menu. From classic
+            Margherita to indulgent specialty pizzas, our menu offers something
+            for everyone. Each pizza is crafted with the finest ingredients and
+            baked to perfection. Order online or visit us today to satisfy your
+            cravings.
+          </p>
+        </div>
+      </div>
+      <div
+        class="row overflow-auto row-cols-1 row-cols-sm-2 row-cols-xl-4 d-flex justify-content-center my-5"
+      >
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card1"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/1.svg"
+                alt="Margherita Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>Margherita Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract1"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    min="1"
+                    max="10"
+                    id="quantity1"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add1"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order1"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card2"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/2.svg"
+                alt="Neopolitan Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>Neopolitan Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract2"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    min="1"
+                    max="10"
+                    id="quantity2"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add2"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order2"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card3"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/3.svg"
+                alt="Sicilian Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>Sicilian Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract3"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    id="quantity3"
+                    min="1"
+                    max="10"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add3"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order3"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card4"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/4.svg"
+                alt="Neopolitan Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>Greek Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract4"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    id="quantity4"
+                    min="1"
+                    max="10"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add4"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order4"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card5"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/5.svg"
+                alt="Chicago Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>Chicago Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract5"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    min="1"
+                    max="10"
+                    id="quantity5"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add5"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order5"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card6"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/6.svg"
+                alt="New York Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>New York Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract6"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    id="quantity6"
+                    min="1"
+                    max="10"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add6"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order6"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card7"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/7.svg"
+                alt="California Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>California Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract7"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    id="quantity7"
+                    value="1"
+                    min="1"
+                    max="10"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add7"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order7"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col d-flex justify-content-center mb-3">
+          <div
+            class="recipe card"
+            id="card8"
+            style="width: 16rem; height: 550px"
+          >
+            <div class="ratio ratio-1x1">
+              <img
+                class="card-img-top"
+                src="img/pizza/8.svg"
+                alt="St. Louis Style Pizza"
+                style="object-fit: cover; padding: 30px"
+              />
+            </div>
+            <div
+              class="card-body d-flex flex-column align-items-center justify-content-between"
+            >
+              <h4 class="card-title text-center pizza">
+                <b>St. Louis Style Pizza</b>
+              </h4>
+              <p class="text-center" style="font-size: 9px">
+                A timeless delight, featuring a perfect blend of fresh,
+                high-quality ingredients.
+              </p>
+              <div class="row my-3">
+                <div class="col-12 mb-2"><h5 class="text-center">₱100</h5></div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="subtract8"
+                    style="border-radius: 20px"
+                  >
+                    -
+                  </button>
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <input
+                    type="text"
+                    id="quantity8"
+                    min="1"
+                    max="10"
+                    value="1"
+                    readonly
+                    style="
+                      text-align: center;
+                      border: none;
+                      font-size: 1.5rem;
+                      width: 50px;
+                    "
+                  />
+                </div>
+                <div class="col-4 d-flex justify-content-center">
+                  <button
+                    class="btn btn-primary"
+                    id="add8"
+                    style="border-radius: 20px"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                id="order8"
+                style="width: 200px; border-radius: 20px"
+              >
+                Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="inner-footer">
+        <div class="logo">
+          <img id="icon" src="img/pizza/The Classic Slice.svg" />
+          <!--  <p><b>FLAVAWASOME</b></p> -->
+        </div>
+
+        <div class="pages">
+          <p><b>PAGES</b></p>
+          <li><a href="index.html">Home</a></li>
+          <br />
+          <li><a href="products.html">Products</a></li>
+          <br />
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </div>
+        <div class="company">
+          <p><b>COMPANY</b></p>
+
+          <li><a href="contact.html">Contact Us</a></li>
+          <br />
+        </div>
+      </div>
+      <div class="btn-container"></div>
+
+      <div class="designer">
+        <p>
+          <b>The Classic Slice</b> © 2024 · ACES Polytechnic College Inc. ·
+          Bachelor of Science in Information Technology
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Add the JavaScript code mentioned earlier
+      // Toggle Sidebar
+      document
+        .getElementById("toggleSidebar")
+        .addEventListener("click", function () {
+          const sidebar = document.getElementById("sidebar");
+          sidebar.classList.add("active"); // Add 'active' class to show the sidebar
+        });
+
+      // Close Sidebar
+      document
+        .getElementById("closeSidebar")
+        .addEventListener("click", function () {
+          const sidebar = document.getElementById("sidebar");
+          sidebar.classList.remove("active"); // Remove 'active' class to hide the sidebar
+        });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const quantities = new Array(8).fill(1); // Initial quantity for 8 pizza cards
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const checkoutButton = document.getElementById("checkout-button");
+
+        // Update the cart display
+        function updateCartDisplay() {
+          const cartItemsList = document.getElementById("cart-items");
+          cartItemsList.innerHTML = ""; // Clear current items
+
+          if (cartItems.length === 0) {
+            const emptyMessage = document.createElement("li");
+            emptyMessage.textContent = "Your cart is empty.";
+            cartItemsList.appendChild(emptyMessage);
+
+            checkoutButton.style.display = "none"; // Hide checkout button
+            return;
+          }
+
+          cartItems.forEach((item, index) => {
+            const listItem = document.createElement("li");
+            listItem.style.display = "flex";
+            listItem.style.alignItems = "baseline";
+
+            listItem.textContent = `${item.name}`;
+
+            // Subtract button
+            const subtractButton = document.createElement("button");
+            subtractButton.textContent = "−";
+            subtractButton.classList.add("btn", "btn-sm", "btn-primary", "m-2");
+
+            // Quantity display
+            const quantityInput = document.createElement("input");
+            quantityInput.type = "text";
+            quantityInput.value = item.quantity;
+            quantityInput.readOnly = true;
+            quantityInput.style.width = "50px";
+            quantityInput.style.textAlign = "center";
+
+            // Add button
+            const addButton = document.createElement("button");
+            addButton.textContent = "+";
+            addButton.classList.add("btn", "btn-sm", "btn-primary", "m-2");
+
+            // Remove button with icon
+            const removeButton = document.createElement("button");
+            removeButton.classList.add("btn", "btn-light", "ml-3");
+            const removeImage = document.createElement("img");
+            removeImage.src = "img/pizza/delete.png";
+            removeImage.alt = "Remove Item";
+            removeImage.style.width = "20px";
+            removeImage.style.height = "20px";
+            removeButton.appendChild(removeImage);
+
+            // Subtract button functionality
+            subtractButton.addEventListener("click", function () {
+              if (item.quantity > 1) {
+                item.quantity--;
+                localStorage.setItem("cartItems", JSON.stringify(cartItems));
+                updateCartDisplay();
+              }
+            });
+
+            // Add button functionality
+            addButton.addEventListener("click", function () {
+              if (item.quantity < 10) {
+                item.quantity++;
+                localStorage.setItem("cartItems", JSON.stringify(cartItems));
+                updateCartDisplay();
+              } else {
+                showAlert("Maximum quantity reached for this pizza.");
+              }
+            });
+
+            // Remove button functionality
+            removeButton.addEventListener("click", function () {
+              removeCartItem(index);
+            });
+
+            // Append elements to the list item
+            listItem.appendChild(subtractButton);
+            listItem.appendChild(quantityInput);
+            listItem.appendChild(addButton);
+            listItem.appendChild(removeButton);
+            cartItemsList.appendChild(listItem);
+          });
+
+          checkoutButton.style.display = "block"; // Show checkout button
+        }
+
+        // Remove a cart item
+        function removeCartItem(index) {
+          cartItems.splice(index, 1);
+          localStorage.setItem("cartItems", JSON.stringify(cartItems));
+          updateCartDisplay();
+        }
+
+        // Show alert
+        function showAlert(message) {
+          const alertBox = document.createElement("div");
+          alertBox.classList.add(
+            "alert",
+            "alert-warning",
+            "alert-dismissible",
+            "fade",
+            "show"
+          );
+          alertBox.setAttribute("role", "alert");
+          alertBox.innerHTML = `
+            <strong>Warning!</strong> ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          `;
+          alertBox.style.position = "absolute";
+          alertBox.style.top = "20px";
+          alertBox.style.right = "20px";
+          alertBox.style.zIndex = "1050";
+
+          document.body.appendChild(alertBox);
+
+          setTimeout(() => {
+            alertBox.remove();
+          }, 3000);
+        }
+
+        // Handle add, subtract, and order actions for pizza cards
+        for (let i = 1; i <= 8; i++) {
+          const quantityInput = document.getElementById(`quantity${i}`);
+          const addButton = document.getElementById(`add${i}`);
+          const subtractButton = document.getElementById(`subtract${i}`);
+          const orderButton = document.getElementById(`order${i}`);
+
+          addButton.addEventListener("click", function () {
+            if (quantities[i - 1] < 10) {
+              quantities[i - 1]++;
+              quantityInput.value = quantities[i - 1];
+            }
+          });
+
+          subtractButton.addEventListener("click", function () {
+            if (quantities[i - 1] > 1) {
+              quantities[i - 1]--;
+              quantityInput.value = quantities[i - 1];
+            }
+          });
+
+          orderButton.addEventListener("click", function () {
+            const pizzaName = document
+              .getElementById(`card${i}`)
+              .querySelector(".pizza").textContent;
+
+            const existingItem = cartItems.find(
+              (item) => item.name === pizzaName
+            );
+
+            if (existingItem) {
+              if (existingItem.quantity + quantities[i - 1] <= 10) {
+                existingItem.quantity += quantities[i - 1];
+              } else {
+                showAlert("Maximum quantity reached for this pizza.");
+                return;
+              }
+            } else {
+              cartItems.push({ name: pizzaName, quantity: quantities[i - 1] });
+            }
+
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+            updateCartDisplay();
+            document.getElementById("sidebar").classList.add("active");
+          });
+        }
+
+        // Close sidebar
+        document
+          .getElementById("closeSidebar")
+          .addEventListener("click", function () {
+            document.getElementById("sidebar").classList.remove("active");
+          });
+
+        // Checkout action
+        checkoutButton.addEventListener("click", function () {
+          const alertBox = document.createElement("div");
+          alertBox.classList.add(
+            "alert",
+            "alert-success",
+            "alert-dismissible",
+            "fade",
+            "show"
+          );
+          alertBox.setAttribute("role", "alert");
+          alertBox.innerHTML = `
+            <strong>Success!</strong> Proceeding to checkout...
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          `;
+          alertBox.style.position = "absolute";
+          alertBox.style.top = "20px";
+          alertBox.style.right = "20px";
+          alertBox.style.zIndex = "1050";
+
+          document.body.appendChild(alertBox);
+
+          setTimeout(function () {
+            window.location.href = "checkout.html";
+          }, 2000);
+        });
+
+        // Initialize cart display
+        updateCartDisplay();
+      });
+    </script>
+  </body>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/scripts.js"></script>
+</html>

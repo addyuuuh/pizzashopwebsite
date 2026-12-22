@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- <meta http-equiv="X-UA-Compatible" content="ie=edge"> -->
+  <title>Home - The Classic Slice</title>
+
+  <link rel="icon" href="img/pizza/icon.png">
+  <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+  crossorigin="anonymous" />
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+  crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/style_index.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+  <script>
+    $(function() {
+      $(window).on("scroll", function() {
+        if ($(window).scrollTop() > 50) {
+          $(".top").addClass("active");
+
+        } else {
+          //remove the background property so it comes transparent again (defined in your css)
+          $(".top").removeClass("active");
+
+        }
+      });
+    });
+  </script>
+  <style>
+    @media (max-width: 992px) { 
+      .decoration{
+        display: none;
+      }
+     }
+    .nav-wrapper{
+      margin-top: 20px !important;
+    }
+    .btn-primary{
+      --bs-btn-color: #fff;
+    --bs-btn-bg: #2d1312 !important;
+    --bs-btn-border-color: #2d1312 !important;
+    --bs-btn-hover-color: #2d1312!important;
+    --bs-btn-hover-bg: #fff !important;
+    --bs-btn-hover-border-color: #2d1312 !important;
+    --bs-btn-focus-shadow-rgb: 49, 132, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #2d1312 !important;
+    --bs-btn-active-border-color: #2d1312 !important;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #2d1312 !important;
+    --bs-btn-disabled-border-color: #2d1312 !important;
+    }
+    a{
+      text-decoration: none;
+    }
+    .pizza{
+      color: #2d1312;
+    }
+    .hot-icon {
+      position: absolute;
+    top: 0;
+    right: 10px;
+    width: 100px;
+    padding: 0px;
+    z-index: 10;
+    transform: rotate(-30deg);
+}
+.recipe.card{
+  box-shadow: 0 3px 1rem rgb(0 0 0 / 10%);
+}
+
+   /* Sidebar Styles */
+   .sidebar {
+    position: fixed;
+    top: 0;
+    right: -330px; /* Hidden by default */
+    width: 330px;
+    height: 100%;
+    background-color: white;
+    color: black;
+    transition: right 0.3s ease; /* Smooth sliding effect */
+    z-index: 1000; /* Ensure it appears on top */
+    padding: 20px;
+}
+
+.sidebar.active {
+    right: 0; /* When active, slide into view */
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sidebar-content h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.sidebar-content button {
+    margin-top: 20px;
+}
+
+.btn-success{
+        --bs-btn-color: #2d1312 !important ;
+        --bs-btn-bg: #fff !important;
+        --bs-btn-border-color: transparent !important;
+        --bs-btn-hover-color: #fff !important;
+        --bs-btn-hover-bg: #2d1312 !important;
+        --bs-btn-hover-border-color: #2d1312 !important;
+        --bs-btn-focus-shadow-rgb: 49, 132, 253;
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #2d1312 !important;
+        --bs-btn-active-border-color: #2d1312 !important;
+        --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+        --bs-btn-disabled-color: #fff;
+        --bs-btn-disabled-bg: #2d1312 !important;
+        --bs-btn-disabled-border-color: #2d1312 !important;
+        border: 1px solid #2d1312 !important;
+      }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="top">
+    <nav>
+      <input type="checkbox" id="nav" class="hidden">
+      <label for="nav" class="nav-btn">
+        <i></i>
+        <i></i>
+        <i></i>
+      </label>
+      <div class="logo">
+
+        <a href="#">The Classic Slice </a>
+      </div>
+      <div class="nav-wrapper">
+        <ul>
+          <li class="thepage"><a href="index.html">Home</a></li>
+          <li class="thepage"><a href="products.html">Menu</a></li>
+          <li class="thepage"><a href="portfolio.html">Portfolio</a></li>
+         <li class="thepage"><a href="contact.html">Contact Us</a></li>
+         <li><img id="toggleSidebar" class="mycart" src="img/pizza/12.png" style="width: 50px;"></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div id="sidebar" class="sidebar">
+    <button id="closeSidebar" class="btn btn-success"><b>X</b></button>
+    <div class="sidebar-content" style="margin-top: 20px;">
+        <h3>Your Cart</h3>
+        <ul id="cart-items"></ul>
+        <button
+        id="checkout-button"
+        class="btn btn-success"
+        style="display: none"
+      >
+        Checkout
+      </button>
+    </div>
+</div>
+
+<div class="container-fluid px-5" style="padding-top: 150px; background: radial-gradient(50% 50% at 50% 50%, #fff 2%, #fffefe 62%, #f5ceb8);" >
+  <div class="row d-flex justify-content-center text-center">
+    <h1><b>A taste of the Past</b></h1>
+    <h3>A taste of the Future</h3>
+    <a href="products.html" style="text-decoration: none;"><button class="btn btn-primary" style="width: 200px; border-radius: 20px; margin-top: 20px;">ORDER NOW!</button></a>
+    <img style="padding-top: 10px;" src="img/pizza/9.svg">
+  </div>
+
+  </div>
+</div>
+
+<div class="container py-5" style="position: relative; z-index: 1;">
+    <img class="decoration"  src="img/pizza/Tomato.svg" style="width: 200px; height: 200px; position: absolute; right: 100px; top: 1px; z-index: -1;"/>
+    <img class="decoration"  src="img/pizza/Mushroom.svg" style="width: 200px; height: 200px; position: absolute; left: 100px; bottom: 23px; z-index: -1;"/>
+  <div class="container-fluid">
+  <div class="row text-center my-5">
+    <h1><b>Best Sellers</b></h1>
+    <p>Our most popular pizza, loved by many for its perfect balance of taste and texture.</p>
+  </div>
+  <div class="row overflow-auto row-cols-1 row-cols-sm-2 row-cols-xl-4 d-flex justify-content-center my-5">
+    <!-- Card 1 -->
+    <div class="col d-flex justify-content-center mb-3">
+        <div class="recipe card" id="card1" style="width: 16rem; height: 380px;">
+            <div class="ratio ratio-1x1">
+                <img class="card-img-top" src="img/pizza/1.svg" alt="Margherita Pizza" style="object-fit: cover; padding: 30px;"/>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center justify-content-between">
+                <h4 class="card-title text-center pizza"><b>Margherita Pizza</b></h4>
+                <p class="text-center" style="font-size: 9px;">A timeless delight, featuring a perfect blend of fresh, high-quality ingredients.</p></div>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col d-flex justify-content-center mb-3">
+        <div class="recipe card position-relative" id="card2" style="width: 16rem; height: 380px;">
+            <!-- Hot Icon -->
+            <img class="hot-icon" src="img/pizza/hot.svg" alt="Hot Icon" />
+            <div class="ratio ratio-1x1">
+                <img class="card-img-top" src="img/pizza/2.svg" alt="Neapolitan Style Pizza" style="object-fit: cover; padding: 30px;" />
+            </div>
+            <div class="card-body d-flex flex-column align-items-center justify-content-between">
+                <h4 class="card-title text-center pizza"><b>Neapolitan Style Pizza</b></h4>
+                <p class="text-center" style="font-size: 9px;">A timeless delight, featuring a perfect blend of fresh, high-quality ingredients.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col d-flex justify-content-center mb-3">
+        <div class="recipe card" id="card3" style="width: 16rem; height: 380px;">
+            <div class="ratio ratio-1x1">
+                <img class="card-img-top" src="img/pizza/3.svg" alt="Sicilian Style Pizza" style="object-fit: cover; padding: 30px;"/>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center justify-content-between">
+                <h4 class="card-title text-center pizza"><b>Sicilian Style Pizza</b></h4>
+                <p class="text-center" style="font-size: 9px;">A timeless delight, featuring a perfect blend of fresh, high-quality ingredients.</p> </div>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col d-flex justify-content-center mb-3">
+        <div class="recipe card" id="card4" style="width: 16rem; height: 380px;">
+            <div class="ratio ratio-1x1">
+                <img class="card-img-top" src="img/pizza/4.svg" alt="Greek Style Pizza" style="object-fit: cover; padding: 30px;"/>
+            </div>
+            <div class="card-body d-flex flex-column align-items-center justify-content-between">
+                <h4 class="card-title text-center pizza"><b>Greek Style Pizza</b></h4>
+                <p class="text-center" style="font-size: 9px;">A timeless delight, featuring a perfect blend of fresh, high-quality ingredients.</p>
+ </div>
+        </div>
+    </div>
+      
+</div>
+
+  <div class="row">
+    <a class="d-flex justify-content-center" href="products.html"><button class="btn btn-primary" style="width: 200px; border-radius: 20px; margin-top:40px;">View more</button></a>
+  </div>
+  </div>
+</div>
+
+<div class="one" style="position: relative;">
+  <img class="decoration"  src="img/pizza/Leaf.svg" style="width: 200px; height: 200px; position: absolute; right: 100px; top: -100px;"/>
+  <div class="one-left">
+    <img src="img/img-one11.jpg">
+
+
+  </div>
+  <div class="one-right">
+
+   <div class="fill-container"> 
+     
+     <h1>Awesome Food<br>ends with Good Talk</h1>
+     <p>Food taste better when you <br>eat it with your friends.</p>
+   </div>
+
+ </div>
+</div>
+<div class="two" style="position: relative; z-index: 1;">
+  <img class="decoration"  src="img/pizza/Onion.svg" style="width: 200px; height: 400px; position: absolute; left: 600px; top: -200px;"/>
+  <img class="decoration"  src="img/pizza/Chili.svg" style="width: 300px; height: 400px; position: absolute; left: 100px; bottom:-5px ; z-index: -1;"/>
+  <div class="two-left">
+    <img src="img/pizza/pizza.jpg">
+    <div class="fill-two-container"> 
+
+      <h1>Good Food,</h1>
+      <h2>Good Mood</h2>
+      <p>Try our best products!</p>
+      <a href="products.html"> <button class="btn btn-primary" style="width: 200px; border-radius: 20px;">Order now</button></a></li>
+    </div>
+
+  </div>
+  <div class="two-right">
+    <img src="img/pizza/mypizza.svg">
+
+  </div>
+</div>
+
+
+<div class="footer">
+
+  <div class="inner-footer">
+   <div class="logo">
+
+    <img id="icon" src="img/pizza/The Classic Slice.svg">
+    <!--  <p><b>FLAVAWASOME</b></p> -->
+  </div>
+
+  <div class="pages">
+    <p><b>PAGES</b></p>
+    <li><a href="index.html">Home</a></li><br>
+    <li><a href="products.html">Products</a></li><br>
+    <li><a href="portfolio.html">Portfolio</a></li>
+
+    
+
+  </div>
+  <div class="company">
+   <p><b>COMPANY</b></p>
+
+   <li><a href="contact.html">Contact Us</a></li><br>
+
+ </div>
+</div>
+<div class="btn-container">
+
+</div>
+
+<div class="designer">
+
+  <p><b>The Classic Slice</b> © 2024 · ACES Polytechnic College Inc. · Bachelor of Science in Information Technology</p>
+</div>
+</div>
+
+<script>
+  // Add the JavaScript code mentioned earlier
+  // Toggle Sidebar
+document.getElementById("toggleSidebar").addEventListener("click", function () {
+const sidebar = document.getElementById("sidebar");
+sidebar.classList.add("active"); // Add 'active' class to show the sidebar
+});
+
+// Close Sidebar
+document.getElementById("closeSidebar").addEventListener("click", function () {
+const sidebar = document.getElementById("sidebar");
+sidebar.classList.remove("active"); // Remove 'active' class to hide the sidebar
+});
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const quantities = new Array(0).fill(1); // Initial quantity for 8 pizza cards
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    const checkoutButton = document.getElementById("checkout-button");
+
+    // Update the cart display
+    function updateCartDisplay() {
+      const cartItemsList = document.getElementById("cart-items");
+      cartItemsList.innerHTML = ""; // Clear current items
+
+      if (cartItems.length === 0) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.textContent = "Your cart is empty.";
+        cartItemsList.appendChild(emptyMessage);
+
+        checkoutButton.style.display = "none"; // Hide checkout button
+        return;
+      }
+
+      cartItems.forEach((item, index) => {
+        const listItem = document.createElement("li");
+        listItem.style.display = "flex";
+        listItem.style.alignItems = "baseline";
+
+        listItem.textContent = `${item.name}`;
+
+        // Subtract button
+        const subtractButton = document.createElement("button");
+        subtractButton.textContent = "−";
+        subtractButton.classList.add("btn", "btn-sm", "btn-success", "m-2");
+
+        // Quantity display
+        const quantityInput = document.createElement("input");
+        quantityInput.type = "text";
+        quantityInput.value = item.quantity;
+        quantityInput.readOnly = true;
+        quantityInput.style.width = "50px";
+        quantityInput.style.textAlign = "center";
+
+        // Add button
+        const addButton = document.createElement("button");
+        addButton.textContent = "+";
+        addButton.classList.add("btn", "btn-sm", "btn-success", "m-2");
+
+        // Remove button with icon
+        const removeButton = document.createElement("button");
+        removeButton.classList.add("btn", "btn-light", "ml-3");
+        const removeImage = document.createElement("img");
+        removeImage.src = "img/pizza/delete.png";
+        removeImage.alt = "Remove Item";
+        removeImage.style.width = "20px";
+        removeImage.style.height = "20px";
+        removeButton.appendChild(removeImage);
+
+        // Subtract button functionality
+        subtractButton.addEventListener("click", function () {
+          if (item.quantity > 1) {
+            item.quantity--;
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+            updateCartDisplay();
+          }
+        });
+
+        // Add button functionality
+        addButton.addEventListener("click", function () {
+          if (item.quantity < 10) {
+            item.quantity++;
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+            updateCartDisplay();
+          } else {
+            showAlert("Maximum quantity reached for this pizza.");
+          }
+        });
+
+        // Remove button functionality
+        removeButton.addEventListener("click", function () {
+          removeCartItem(index);
+        });
+
+        // Append elements to the list item
+        listItem.appendChild(subtractButton);
+        listItem.appendChild(quantityInput);
+        listItem.appendChild(addButton);
+        listItem.appendChild(removeButton);
+        cartItemsList.appendChild(listItem);
+      });
+
+      checkoutButton.style.display = "block"; // Show checkout button
+    }
+
+    // Remove a cart item
+    function removeCartItem(index) {
+      cartItems.splice(index, 1);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      updateCartDisplay();
+    }
+
+    // Show alert
+    function showAlert(message) {
+      const alertBox = document.createElement("div");
+      alertBox.classList.add(
+        "alert",
+        "alert-warning",
+        "alert-dismissible",
+        "fade",
+        "show"
+      );
+      alertBox.setAttribute("role", "alert");
+      alertBox.innerHTML = `
+        <strong>Warning!</strong> ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      `;
+      alertBox.style.position = "absolute";
+      alertBox.style.top = "20px";
+      alertBox.style.right = "20px";
+      alertBox.style.zIndex = "1050";
+
+      document.body.appendChild(alertBox);
+
+      setTimeout(() => {
+        alertBox.remove();
+      }, 3000);
+    }
+
+    // Handle add, subtract, and order actions for pizza cards
+    for (let i = 1; i <= 0; i++) {
+      const quantityInput = document.getElementById(`quantity${i}`);
+      const addButton = document.getElementById(`add${i}`);
+      const subtractButton = document.getElementById(`subtract${i}`);
+      const orderButton = document.getElementById(`order${i}`);
+
+      addButton.addEventListener("click", function () {
+        if (quantities[i - 1] < 10) {
+          quantities[i - 1]++;
+          quantityInput.value = quantities[i - 1];
+        }
+      });
+
+      subtractButton.addEventListener("click", function () {
+        if (quantities[i - 1] > 1) {
+          quantities[i - 1]--;
+          quantityInput.value = quantities[i - 1];
+        }
+      });
+
+      orderButton.addEventListener("click", function () {
+        const pizzaName = document
+          .getElementById(`card${i}`)
+          .querySelector(".pizza").textContent;
+
+        const existingItem = cartItems.find(
+          (item) => item.name === pizzaName
+        );
+
+        if (existingItem) {
+          if (existingItem.quantity + quantities[i - 1] <= 10) {
+            existingItem.quantity += quantities[i - 1];
+          } else {
+            showAlert("Maximum quantity reached for this pizza.");
+            return;
+          }
+        } else {
+          cartItems.push({ name: pizzaName, quantity: quantities[i - 1] });
+        }
+
+        localStorage.setItem("cartItems", JSON.stringify(cartItems));
+        updateCartDisplay();
+        document.getElementById("sidebar").classList.add("active");
+      });
+    }
+
+    // Close sidebar
+    document
+      .getElementById("closeSidebar")
+      .addEventListener("click", function () {
+        document.getElementById("sidebar").classList.remove("active");
+      });
+
+    // Checkout action
+    checkoutButton.addEventListener("click", function () {
+    const alertBox = document.createElement("div");
+    alertBox.classList.add(
+        "alert",
+        "alert-success",
+        "alert-dismissible",
+        "fade",
+        "show"
+    );
+    alertBox.setAttribute("role", "alert");
+    alertBox.innerHTML = `
+        <strong>Success!</strong> Proceeding to checkout...
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    `;
+
+    // Append the alert to the body
+    document.body.appendChild(alertBox);
+
+    // Apply custom styling for sticky alert
+    alertBox.style.position = "absolute";
+    alertBox.style.top = "55px"; // Stick it to the top
+    alertBox.style.left = "550px"; // Align it to the left
+    alertBox.style.right = "0"; // Ensure it stretches across the width of the page
+    alertBox.style.zIndex = "1050px"; // Make sure it stays above other content
+    alertBox.style.width = "320px";
+
+    // Redirect to checkout after 2 seconds
+    setTimeout(function () {
+        window.location.href = "checkout.html";
+   }, 2000);
+});
+
+    // Initialize cart display
+    updateCartDisplay();
+  });
+</script>
+<script>
+  // Check if the purchaseComplete flag is set in localStorage
+  if (localStorage.getItem("purchaseComplete") === "true") {
+      // Show the Bootstrap alert
+      const alertDiv = document.createElement("div");
+      alertDiv.classList.add("alert", "alert-light", "alert-dismissible", "fade", "show");
+      alertDiv.role = "alert";
+      alertDiv.innerHTML = `
+          <strong>Purchased Completed!</strong> Order is on your way. See order details sent to your email.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      `;
+
+      // Append the alert to the body
+      document.body.appendChild(alertDiv);
+
+      // Apply custom styling for sticky alert
+      alertDiv.style.position = "absolute";
+      alertDiv.style.top = "55px"; // Stick it to the top
+      alertDiv.style.left = "550px"; // Align it to the left
+      alertDiv.style.right = "0"; // Ensure it stretches across the width of the page
+      alertDiv.style.zIndex = "1050px"; // Make sure it stays above other content
+      alertDiv.style.width = "320px"; // Make sure it stays above other content
+      // Remove the flag after showing the alert
+      localStorage.removeItem("purchaseComplete");
+  }
+</script>
+
+
+
+  
+  
+</body>
+</html>
